@@ -37,7 +37,7 @@ It's a yaml file that lists the connection urls for the different targets. The t
       url: http://solr-cloud/mysolr
     mysolr\:default:
       url: http://solr-cloud/mysolr
-   mysolr\:slow:
+    mysolr\:slow:
       url: http://solr-cloud/mysolr
       open_timeout: 120
       read_timeout: 120
