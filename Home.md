@@ -21,6 +21,7 @@ Mount the engine in your app routes. In config/routes.rb add
 
 Basic configuration
 The engine is looking for the following values, it should be added to the config/environments/[your_environment].rb
+
     Rails.application.configure do
        config.solr_config_file_path = "#{config.root}/config/solr.yml"
     end
