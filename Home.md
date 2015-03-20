@@ -1,6 +1,6 @@
 base_indexer_engine is a rails engine responsible for indexing the public accessible digital items at Stanford University Digital Library to its public interface applications such as Searchworks and Revs. 
 
-Installation
+# Installation
 Steps to hook the base_indexer engine in your app
 
 Generate new rails app
@@ -19,8 +19,8 @@ Mount the engine in your app routes. In config/routes.rb add
 
     mount BaseIndexer::Engine, at: '/items'
 
-Basic configuration
-Configuration variables
+# Basic configuration
+## Configuration variables
 You need to override two values in your configuration, it should be added to the config/environments/[your_environment].rb
 
     Rails.application.configure do
@@ -28,7 +28,7 @@ You need to override two values in your configuration, it should be added to the
     end
     DiscoveryIndexer::PURL_DEFAULT='http://purl.stanford.edu/'
 
-Solr Configuration
+## Solr Configuration
 It's a yaml file that lists the connection urls for the different targets. The target name should be identical to the value in the release tag for the automatic indexing or the target params for the on-demand request. You should write the full qualified name, if you have multiple names for the same connection, it should be repeated, e.g., mysolr, mysolr:defaul, or mysolr:prod.
 
     mysolr:
