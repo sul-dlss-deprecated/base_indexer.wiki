@@ -21,7 +21,7 @@ Mount the engine in your app routes. In config/routes.rb add
 
 # Basic configuration
 ## Configuration variables
-You need to override two values in your configuration, it should be added to the config/environments/[your_environment].rb
+You need to override two values in your configuration, it should be added to the ```config/environments/[your_environment].rb```
 
     Rails.application.configure do
        config.solr_config_file_path = "#{config.root}/config/solr.yml"
@@ -45,9 +45,9 @@ It's a yaml file that lists the connection urls for the different targets. The t
 # Advanced configuration
 base_indexer engine enables the user to extend/override any of its classes based on the requirement. 
 ## Extend Solr configuration
-* Create a new configuration class, e.g., MyApp::MySolrConfig should extend the [BaseIndexer::SolrConfiguration].(https://github.com/sul-dlss/base_indexer_engine/blob/master/lib/base_indexer/solr/solr_configuration.rb) 
+* Create a new configuration class, e.g., ```MyApp::MySolrConfig``` should extend the [BaseIndexer::SolrConfiguration].(https://github.com/sul-dlss/base_indexer_engine/blob/master/lib/base_indexer/solr/solr_configuration.rb) 
 * Create base_indexer initializers in config/initializers/base_indexer.rb
-* Add the following line to change the BaseIndexer.solr_configuration_class variable with the full qualified name of your new class.
+* Add the following line to change the ```BaseIndexer.solr_configuration_class``` variable with the full qualified name of your new class.
 
     ```BaseIndexer.solr_configuration_class = "MyApp::MySolrConfig"```
 
@@ -55,12 +55,12 @@ base_indexer engine enables the user to extend/override any of its classes based
 ## Extend indexer class
 * Create a new class that inherits from [BaseIndexer::MainIndexerEngine](https://github.com/sul-dlss/base_indexer_engine/blob/master/lib/base_indexer/main_indexer_engine.rb)
 * Override the method that on your interest to extend/change its functionality.
- * read_purl: to read public xml for purl
- * read_mods: to read the mods xml
- * map: to map the xml items to solr_doc hash
- * write: to write the solr_doc hash into the targets solr cores
- * get_solr_targets_configs: returns the solr configuration hash in the format of {"target1":{"url"=>"http://localhost/solr/"},"target2":{"url"=>"http://solr-cor.com/solr/"}}
+ * ```read_purl```: to read public xml for purl
+ * ```read_mods```: to read the mods xml
+ * ```map```: to map the xml items to solr_doc hash
+ * ```write```: to write the solr_doc hash into the targets solr cores
+ * ```get_solr_targets_configs```: returns the solr configuration hash in the format of {"target1":{"url"=>"http://localhost/solr/"},"target2":{"url"=>"http://solr-cor.com/solr/"}}
 * These methods use classes in the discovery_indexer [gem](https://rubygems.org/gems/discovery-indexer) [code](https://github.com/sul-dlss/discovery-indexer). To override any of these classes, please refer to its documentation.
-* Add the following line to change the BaseIndexer.solr_configuration_class variable with the full qualified name of your new class.
+* Add the following line to change the ```BaseIndexer.solr_configuration_class``` variable with the full qualified name of your new class.
 
     ```BaseIndexer.solr_configuration_class = "MyApp::MyIndexer"```
