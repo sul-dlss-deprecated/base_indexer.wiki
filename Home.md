@@ -41,3 +41,22 @@ It's a yaml file that lists the connection urls for the different targets. The t
       url: http://solr-cloud/mysolr
       open_timeout: 120
       read_timeout: 120
+
+# Advanced configuration
+base_indexer engine enables the user to extend/override any of its classes based on the requirement. 
+## Extend Solr configuration
+* Create a new configuration class, e.g., MyApp::MySolrConfig should extend the [BaseIndexer::SolrConfiguration].(https://github.com/sul-dlss/base_indexer_engine/blob/master/lib/base_indexer/solr/solr_configuration.rb) 
+* Create base_indexer initializers in config/initializers/base_indexer.rb
+* Add the following line to change the BaseIndexer::SolrConfigurationFromFile with the full qualified name of your new class.
+
+    BaseIndexer.solr_configuration_class = "BaseIndexer::SolrConfigurationFromFile"
+
+
+## Extend indexer class
+* Create a new class that inherits from [BaseIndexer::MainIndexerEngine](https://github.com/sul-dlss/base_indexer_engine/blob/master/lib/base_indexer/main_indexer_engine.rb)
+* Override the method that on your interest to extend/change its functionality.
+** read_purl: to read public xml for purl
+** read_mods: to read the mods xml
+** map: to map the xml items to solr_doc hash
+** write: to write the solr_doc hash into the targets solr cores
+** get_solr_targets_configs
