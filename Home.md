@@ -63,8 +63,10 @@ base_indexer engine enables the user to extend/override any of its classes based
 Create a new class that inherits from [BaseIndexer::MainIndexerEngine](https://github.com/sul-dlss/base_indexer_engine/blob/master/lib/base_indexer/main_indexer_engine.rb) and place in the "lib" folder.  Suggested naming convention is "AppIndexerEngine" (e.g. "RevsIndexerEngine").
 
     class AppIndexerEngine < BaseIndexer::MainIndexerEngine
-      # read_purl druid
-      # read_mods druid
+      # def read_purl(druid) end
+      # 
+      # def read_mods(druid) end
+      #
       # def map(druid, mods_model, purl_model, collection_names)
       #     # your custom code here
       #  NOTES: 
@@ -73,8 +75,9 @@ Create a new class that inherits from [BaseIndexer::MainIndexerEngine](https://g
       #   purl_model == DiscoveryIndexer::InputXml::PurlxmlModel class object, methods: http://www.rubydoc.info/gems/discovery-indexer/0.2.1/DiscoveryIndexer/InputXml/PurlxmlModel
       #   purl_model.public_xml == Nokogiri document (for custom parsing)
       # end
-      # write druid, solr_doc, targets, solr_targets_configs
-      # get_solr_targets_configs
+      #
+      # def write(druid, solr_doc, targets, solr_targets_configs) end
+      # def get_solr_targets_configs() end
     end
 
 * Override the methods that are specific to your indexing needs (probably just the "map" in many cases) to extend/change its functionality.
