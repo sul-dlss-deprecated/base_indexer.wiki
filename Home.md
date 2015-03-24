@@ -58,7 +58,7 @@ Create a new class that inherits from [BaseIndexer::MainIndexerEngine](https://g
     class AppIndexerEngine < BaseIndexer::MainIndexerEngine
       # read_purl
       # read_mods
-      # map
+      # def map druid, mods_model, purl_model, collection_names end
       # write
       # get_solr_targets_configs
     end
