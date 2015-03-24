@@ -24,7 +24,14 @@ Mount the engine in your app routes. In config/routes.rb add
 You need to override two values in your configuration, it should be added to the ```config/environments/[your_environment].rb```  If these values are the same for all Rails environments, you can put this in ```config/application.rb```
 
     Rails.application.configure do
+
+       .......
+
        config.solr_config_file_path = "#{config.root}/config/solr.yml"
+       config.autoload_paths += %W(#{config.root}/lib)  # this will autoload any files in your lib directory
+      
+       ........
+
     end
     DiscoveryIndexer::PURL_DEFAULT='http://purl.stanford.edu/'
 
