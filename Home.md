@@ -56,11 +56,11 @@ base_indexer engine enables the user to extend/override any of its classes based
 * Create a new class that inherits from [BaseIndexer::MainIndexerEngine](https://github.com/sul-dlss/base_indexer_engine/blob/master/lib/base_indexer/main_indexer_engine.rb) and place in the "lib" folder.
 
     class MyIndexerEngine < BaseIndexer::MainIndexerEngine
-     # read_purl
-     # read_mods
-     # map
-     # write
-     # get_solr_targets_configs
+      # read_purl
+      # read_mods
+      # map
+      # write
+      # get_solr_targets_configs
     end
 
 * Override the method that on your interest to extend/change its functionality.
