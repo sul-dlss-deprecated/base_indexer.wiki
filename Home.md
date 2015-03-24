@@ -70,6 +70,6 @@ Create a new class that inherits from [BaseIndexer::MainIndexerEngine](https://g
  * ```write```: to write the solr_doc hash into the targets solr cores
  * ```get_solr_targets_configs```: returns the solr configuration hash in the format of {"target1":{"url"=>"http://localhost/solr/"},"target2":{"url"=>"http://solr-cor.com/solr/"}}
 * These methods use classes in the discovery_indexer [gem](https://rubygems.org/gems/discovery-indexer) [code](https://github.com/sul-dlss/discovery-indexer). To override any of these classes, please refer to its documentation.
-* Add the following line to change the ```BaseIndexer.solr_configuration_class``` variable with the full qualified name of your new class.
+* Add the following line to change the ```BaseIndexer.indexer_class``` variable with the full qualified name of your new class.
 
-    ```BaseIndexer.solr_configuration_class = "MyApp::MyIndexer"```
+    ```BaseIndexer.indexer_class = "MyApp::AppIndexerEngine"```
