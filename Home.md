@@ -55,7 +55,7 @@ base_indexer engine enables the user to extend/override any of its classes based
 ## Extend indexer class
 * Create a new class that inherits from [BaseIndexer::MainIndexerEngine](https://github.com/sul-dlss/base_indexer_engine/blob/master/lib/base_indexer/main_indexer_engine.rb) and place in the "lib" folder.
 
-```class MyIndexerEngine < BaseIndexer::MainIndexerEngine
+    class MyIndexerEngine < BaseIndexer::MainIndexerEngine
 
     # read_purl
 
@@ -67,7 +67,7 @@ base_indexer engine enables the user to extend/override any of its classes based
 
     # get_solr_targets_configs
 
-end```
+    end
 
 * Override the method that on your interest to extend/change its functionality.
  * ```read_purl```: to read public xml for purl
