@@ -53,7 +53,7 @@ base_indexer engine enables the user to extend/override any of its classes based
 
 
 ## Extend indexer class
-* Create a new class that inherits from [BaseIndexer::MainIndexerEngine](https://github.com/sul-dlss/base_indexer_engine/blob/master/lib/base_indexer/main_indexer_engine.rb) and place in the "lib" folder.
+Create a new class that inherits from [BaseIndexer::MainIndexerEngine](https://github.com/sul-dlss/base_indexer_engine/blob/master/lib/base_indexer/main_indexer_engine.rb) and place in the "lib" folder.
 
     class MyIndexerEngine < BaseIndexer::MainIndexerEngine
       # read_purl
