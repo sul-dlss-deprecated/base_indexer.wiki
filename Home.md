@@ -3,7 +3,7 @@ base_indexer_engine is a rails engine responsible for indexing the public access
 # Installation
 Steps to hook the base_indexer engine in your app
 
-Generate new rails app
+Generate new rails app.  Suggested naming convention is "appname-indexer-service", e.g. "revs-indexer-service" or "sw-indexer-service"
 
     rails new my_indexer_app
 
