@@ -23,7 +23,9 @@ base_indexer_engine comes with a built in PURL reader, XML->Solr mapper, Solr wr
             end
           end
 
- * To see the available methods on the @purlxml object, look at https://github.com/sul-dlss/discovery-indexer/blob/master/lib/reader/purlxml_parser_strict.rb (look at the parse method).
+ * To see the available methods on the @purlxml object, look at https://github.com/sul-dlss/discovery-indexer/blob/master/lib/reader/purlxml_parser_strict.rb (look at the parse method).  Documentation: http://www.rubydoc.info/gems/discovery-indexer
+ * To see the available methods on the @modsxml object, look at the StanfordMods documentation: http://www.rubydoc.info/github/sul-dlss/stanford-mods/Stanford
+ * You can also parse the full public XML and/or the MODs as needed via the Nokogiri documents provided.
  * If your Solr schema is completely different from the general schema provided by GeneralMapper class, you can override the method completely. You still have an access to the rest of helpers methods if you want to use them in your implementation.
 
           class MyMapper < GeneralMapper
