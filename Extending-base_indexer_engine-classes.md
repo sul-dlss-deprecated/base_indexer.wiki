@@ -66,6 +66,6 @@ Create a new class that inherits from [BaseIndexer::MainIndexerEngine](https://g
         end
 
 * Create base_indexer initializers in config/initializers/base_indexer.rb
-* Add the following line to change the ```BaseIndexer.solr_configuration_class``` variable with the full qualified name of your new class.
+* Finally, in ```config/initializers/base_indexer.rb``` add ```BaseIndexer.solr_configuration_class``` variable with the full qualified name of your new class.
 
     ```BaseIndexer.solr_configuration_class = "MyApp::MySolrConfig"```
