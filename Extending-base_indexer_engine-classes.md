@@ -27,8 +27,26 @@ Create a new class that inherits from [BaseIndexer::MainIndexerEngine](https://g
  * ```map```: to map the xml items to solr_doc hash
  * ```write```: to write the solr_doc hash into the targets solr cores
  * ```get_solr_targets_configs```: returns the solr configuration hash in the format of ```{"target1":{"url"=>"http://localhost/solr/"},"target2":{"url"=>"http://solr-cor.com/solr/"}}```
-* The original implementation for these methods calls classes in the discovery_indexer [gem](https://rubygems.org/gems/discovery-indexer) [code](https://github.com/sul-dlss/discovery-indexer). You can write your logic directly in your overriden methods, or you can extend the classes using [[Extending discovery_indexer classes]]
-* Finally, add the following line to change the ```BaseIndexer.indexer_class``` variable with the full qualified name of your new class.
+* The original implementation for these methods calls classes in the [discovery_indexer](https://github.com/sul-dlss/discovery-indexer). 
+
+            def map druid, mods_model, purl_model, collection_names
+                  return DiscoveryIndexer::Mapper::IndexerlMapper.new(druid, mods_model, purl_model, collection_name).map 
+            end
+ * So you can write your logic directly in your overriden methods
+
+            def map druid, mods_model, purl_model, collection_names
+              solr_doc = {}
+              # I'm mapping, mapping, mapp..
+              return solr_doc 
+            end
+
+ * or you can extend the classes using [[Extending discovery_indexer classes]]
+
+            def map druid, mods_model, purl_model, collection_names
+                  return MyIndexerAPP::SpecializedMapper.new(druid, mods_model, purl_model, collection_name).map 
+            end
+
+* Finally, in ```config/initializers/base_indexer.rb``` add the following line to change the ```BaseIndexer.indexer_class``` variable with the full qualified name of your new class.
 
     ```BaseIndexer.indexer_class = "MyApp::AppIndexerEngine"```
  
