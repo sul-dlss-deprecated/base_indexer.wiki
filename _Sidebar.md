@@ -4,4 +4,6 @@
 
 [[Implement your logic]]
 
+[[Advanced Implementation]]
+
 [[Testing]]
