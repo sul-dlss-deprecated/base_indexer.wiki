@@ -6,7 +6,7 @@ The application will be divided into three parts, discover_indexer gem, base_ind
 
 * **discovery_indexer gem** : it has the core functionality for indexing PURL public XML into a SOLR core. These functionalities are:
  * Reader: two classes to read PURL public XML into PurlxmlModel class and to read MODS XML into StanfordMods class.
- * Map: performs basic mapping between the input XML classes and a Solr doc hash. It provides basic mapping schema in IndexMapper.
+ * Map: performs basic mapping between the input XML classes and a Solr doc hash. It provides some SearchWorks-like solr mapping, that you can inherit if it is useful for your core (or override if not).
  * Write: Writes the Solr doc hash into one or more SOLR core.
  
 * **base_indexer engine** : it wraps the discovery_indexer functionality with web app skeleton that exposes the functionality with 
