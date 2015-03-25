@@ -23,6 +23,7 @@ base_indexer_engine comes with a built in PURL reader, XML->Solr mapper, Solr wr
             end
           end
 
+ * To see the available methods on the @purlxml object, look at https://github.com/sul-dlss/discovery-indexer/blob/master/lib/reader/purlxml_parser_strict.rb (look at the parse method).
  * If your Solr schema is completely different from the general schema provided by GeneralMapper class, you can override the method completely. You still have an access to the rest of helpers methods if you want to use them in your implementation.
 
           class MyMapper < GeneralMapper
