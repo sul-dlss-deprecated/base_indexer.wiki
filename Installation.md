@@ -45,3 +45,6 @@ It's a yaml file that lists the connection urls for the different targets. The t
       url: http://solr-cloud/mysolr
       open_timeout: 120
       read_timeout: 120
+
+## Registering the application with StanfordSync
+If you need to use the indexer within the StanfordSync environment, the server URI should be registered within discovery-dispatcher app.
