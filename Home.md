@@ -11,7 +11,7 @@ The application will be divided into three parts, discover_indexer gem, base_ind
  
 * **base_indexer engine** : it wraps the discovery_indexer functionality with web app skeleton that exposes the functionality with 
  * ItemsController: exposes a standard APIs interface for all the indexer apps.
- * MainIndexEngine: the main library to consume discovery_indexer classes. If you will override/chnage any of discovery_indexer classes, you will need to inherit your own version of MainIndexEngine
+ * MainIndexEngine: the main library to consume discovery_indexer classes. 
  * Collection: it queries DOR for the collection names, using MemoryCache to optimizing the performance (cache expires in 1 hr)
  * SolrConfiguration: reads the Solr core information as provided by the app and feeds it to the SolrWriter classes. The only implementation now is reading from yaml file.
 
