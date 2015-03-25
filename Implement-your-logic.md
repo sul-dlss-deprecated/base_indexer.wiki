@@ -1,2 +1,34 @@
 base_indexer_engine comes with built in reader, mapper, writer, indexer classes. As long as these classes may not fit with all the indexing applications, you have the ability to override these classes and implement your own code. In this page, we will describe the common case to override the mapper class.
 
+
+1. Inherits from GeneralMapper
+GeneralMapper class provides a basic mapping schema for the solr doc, it is designed based on Searchworks requirements. You have to inherit your new mapper class from IndexMapper.
+
+ * If your schema is similar to searchworks schema, you can decorate the hash output of map method to further add/remove fields as necessary. You can have a look to what are the fields and helper methods supported by this class from [here](https://github.com/sul-dlss/discovery-indexer/blob/master/lib/mapper/general_mapper.rb).
+
+        class SpecializedMapper < GeneralMapper
+          def initialize(druid, modsxml, purlxml, collection_names={})
+            super druid, modsxml, purlxml, collection_names
+          end  
+                    
+          def map()
+    	  	solr_doc = super.map()
+    		# add remove from solr_doc hash as needed for your app
+    		return new_solr_doc
+          end
+        end
+
+ * If your solr schema is completely different from the general schema provided by GeneralMapper class, you can override the method completely.
+
+        class SpecializedMapper < GeneralMapper
+          def initialize(druid, modsxml, purlxml, collection_names={}) # you are provided with mods and purl xml
+            super druid, modsxml, purlxml, collection_names
+          end  
+        
+          def map()
+            solr_doc={}
+	        ...   # you generate a full solr doc hash
+            return solr_doc hash
+          end
+        end
+	
