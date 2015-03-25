@@ -51,7 +51,20 @@ Create a new class that inherits from [BaseIndexer::MainIndexerEngine](https://g
     ```BaseIndexer.indexer_class = "MyApp::AppIndexerEngine"```
  
 ## Extend Solr configuration
-* Create a new configuration class, e.g., ```MyApp::MySolrConfig``` should extend the [BaseIndexer::SolrConfiguration].(https://github.com/sul-dlss/base_indexer_engine/blob/master/lib/base_indexer/solr/solr_configuration.rb) 
+* Create a new configuration class, e.g., ```MyApp::MySolrConfig``` should extend the [BaseIndexer::SolrConfiguration](https://github.com/sul-dlss/base_indexer_engine/blob/master/lib/base_indexer/solr/solr_configuration.rb) 
+
+        class MySolrConfiguration < BaseIndexer::SolrConfiguration
+        
+            def read(default_arg=nil)
+            end
+            
+            # @return [Hash] solr configuration in this format
+            # @example
+            #   {"target1":{"url"=>"http://localhost/solr/"},"target2":{"url"=>"http://solr-cor.com/solr/"}}            
+            def get_configuration_hash
+            end
+        end
+
 * Create base_indexer initializers in config/initializers/base_indexer.rb
 * Add the following line to change the ```BaseIndexer.solr_configuration_class``` variable with the full qualified name of your new class.
 
