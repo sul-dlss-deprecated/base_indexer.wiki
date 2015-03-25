@@ -18,6 +18,7 @@ IndexMapper class provides a basic mapping schema for the solr doc, it is design
 
 ### Inherit from GeneralMapper
 If your solr schema is completely different from the general schema provided by IndexMapper class, you can inherit your class directly from the GeneralMapper interface.
+
     class SpecializedMapper < GeneralMapper
       def initialize(druid, modsxml, purlxml, collection_names={}) # you are provided with mods and purl xml
         super druid, modsxml, purlxml, collection_names
