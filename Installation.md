@@ -35,12 +35,17 @@ You need to override two values in your configuration, it should be added to the
 ## Solr Configuration
 It's a yaml file that lists the connection urls for the different targets. The target name should be identical to the value in the release tag for the automatic indexing or the target params for the on-demand request. You should write the full qualified name, if you have multiple names for the same connection, it should be repeated, e.g., mysolr, mysolr:defaul, or mysolr:prod.  In the example below "mysolr" is the name of the release tag, e.g. "revs", "sw".
 
+If your Solr index has stored every field, you can also enable in-place editing of solr documents.  This is useful if your Solr document can have fields added by another process, and you want re-indexing of an existing document to retain those additional fields.  For this to work, you will need ALL of your fields to be stored, and then set the "allow_update: true" parameter for the target.  The "allow_update" parameter defaults to false, which results in a complete replacement of any existing Solr document.
+
     mysolr:
       url: http://solr-cloud/mysolr
     mysolr\:prod:
       url: http://solr-cloud/mysolr
     mysolr\:default:
       url: http://solr-cloud/mysolr
+    mysolr:\:updating:
+      url: http://solr-cloud/mysolr
+      allow_update: true
     mysolr\:slow:
       url: http://solr-cloud/mysolr
       open_timeout: 120
