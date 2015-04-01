@@ -16,8 +16,8 @@ base_indexer_engine comes with a built in PURL reader, XML->Solr mapper, Solr wr
             # @modsxml == Stanford::Mods::Record class object (@modsxml.mods_ng_xml == Nokogiri document (for custom parsing)
             # @purlxml == DiscoveryIndexer::InputXml::PurlxmlModel class object (@purlxml.public_xml == Nokogiri document (for custom parsing)
             # @collection_names == hash of collections the @druid belongs to (key = collection druid, value = collection name)                 
-            def map()
-    	      solr_doc = super.map()
+            def convert_to_solr_doc()
+    	      solr_doc = super
    	      # add remove from solr_doc hash as needed for your app
     	      return new_solr_doc
             end
