@@ -4,7 +4,7 @@ base_indexer_engine comes with a built in PURL reader, XML->Solr mapper, Solr wr
 
 * Inherits from GeneralMapper: The GeneralMapper class provides a basic mapping schema for the Solr doc, based on SearchWorks requirements. You have to inherit your new mapper class from GeneralMapper. The new class should be located in the "lib" directory of your Rails application.
 
- * If your schema is similar to SearchWorks schema, you can decorate the hash output of the map method to further add/remove fields as necessary. You can have a look at the fields and helper methods supported by this class from [here](https://github.com/sul-dlss/discovery-indexer/blob/master/lib/mapper/general_mapper.rb).
+ * If your schema is similar to SearchWorks schema, you can decorate the hash output of the convert_to_solr_doc method to further add/remove fields as necessary. You can have a look at the fields and helper methods supported by this class from [here](https://github.com/sul-dlss/discovery-indexer/blob/master/lib/mapper/general_mapper.rb).
 
           class MyMapper < GeneralMapper
             def initialize(druid, modsxml, purlxml, collection_names={})
@@ -34,7 +34,7 @@ base_indexer_engine comes with a built in PURL reader, XML->Solr mapper, Solr wr
             end  
             
             # See the example above for the instance variables you have access to                       
-            def map()
+            def convert_to_solr_doc()
               solr_doc={}
 	          ...   # you generate a full solr doc hash
               return solr_doc hash
