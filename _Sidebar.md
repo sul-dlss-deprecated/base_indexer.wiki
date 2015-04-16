@@ -7,3 +7,5 @@
 [[Advanced Implementation]]
 
 [[Testing]]
+
+[[Rake Tasks]]
