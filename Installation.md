@@ -55,13 +55,13 @@ If your Solr index has stored every field, you can also enable in-place editing 
 If you need to use the indexer within the StanfordSync environment, the server URI should be registered within discovery-dispatcher app.
 
 ## Engine Configuration
-In the base_indexer/lib/base_indexer/engine.rb, There are a few configurable parameters:
+In the base_indexer/lib/base_indexer/engine.rb, there are a few configurable parameters:
 
-Memory store cache size is defaulted to 60 MB
+Memory store cache size is defaulted to 64 MB:
 
      config.cache_store = [:memory_store, { size: 64.megabytes }]
 
-Application version and the Application name 
+Application version number and name 
 
      config.app_version = '0.0'
      config.app_name = '[You have to override this name in your app]'
