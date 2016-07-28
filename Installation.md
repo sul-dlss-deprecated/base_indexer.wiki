@@ -58,8 +58,10 @@ If you need to use the indexer within the StanfordSync environment, the server U
 In the base_indexer/lib/base_indexer/engine.rb, There are a few configurable parameters:
 
 Initialize memory store cache size
-config.cache_store = [:memory_store, { size: 64.megabytes }]
+
+     config.cache_store = [:memory_store, { size: 64.megabytes }]
 
 Include Application version and the Application name 
-config.app_version = '0.0'
-config.app_name = '[You have to override this name in your app]'
+
+     config.app_version = '0.0'
+     config.app_name = '[You have to override this name in your app]'
